@@ -1,0 +1,31 @@
+name: Fetch index.html from Netlify
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - '.github/workflows/fetch-index.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download latest index.html from Netlify
+        run: |
+          curl -fsSL -o index.html https://what-does-the-bible-actually-say.netlify.app/
+          ls -lh index.html
+      - name: Commit if changed
+        run: |
+          git config user.name "KJWilliamson"
+          git config user.email "kami63116@yahoo.com"
+          git add index.html
+          if git diff --cached --quiet; then
+            echo "No changes to index.html"
+          else
+            git commit -m "Update index.html from Netlify"
+            git push
+          fi
