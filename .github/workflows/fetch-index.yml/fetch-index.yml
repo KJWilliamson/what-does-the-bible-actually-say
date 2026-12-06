@@ -1,0 +1,27 @@
+name: Fetch index.html from Netlify
+
+on:
+  push:
+    paths:
+      - '.github/workflows/fetch-index.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download the live page from Netlify
+        run: |
+          curl -fL -o index.html "https://what-does-the-bible-actually-say.netlify.app/"
+          ls -l index.html
+          grep -q "What Does the Bible Actually Say" index.html
+      - name: Commit index.html
+        run: |
+          git config user.name "KJWilliamson"
+          git config user.email "kami63116@yahoo.com"
+          git add index.html
+          git commit -m "Add index.html (What Does the Bible Actually Say?)" || echo "Nothing to commit"
+          git push
