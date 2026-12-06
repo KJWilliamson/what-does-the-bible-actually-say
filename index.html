@@ -282,14 +282,20 @@ figure.clay figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
 .table .leg{position:absolute;top:104px;width:22px;height:150px;background:linear-gradient(90deg,#3a2712,#543a1e,#2e1d0c);border-radius:0 0 4px 4px}
 .table .leg.left{left:7%}
 .table .leg.right{right:7%}
-.book-wrap{position:relative;z-index:2;width:min(84vw,470px);aspect-ratio:1.5;perspective:1500px;transform:rotate(-1.2deg)}
-.book-wrap::after{content:"";position:absolute;inset:0;transform:translate(7px,10px);background:#1c0f06;border-radius:6px 10px 10px 6px;box-shadow:0 34px 55px rgba(15,5,0,.55);z-index:0}
+/* closed, the book shows just its spine — and the spine itself is the
+   tap target that opens it */
+.book-wrap{position:relative;z-index:2;width:min(70vw,288px);aspect-ratio:.78;perspective:1500px;transform:rotate(-1.2deg);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.book-wrap:focus-visible{outline:3px solid #eec95f;outline-offset:6px;border-radius:16px}
+.book-wrap::after{content:"";position:absolute;inset:0;transform:translate(8px,12px);background:#1c0f06;border-radius:16px;box-shadow:0 34px 55px rgba(15,5,0,.55);z-index:0}
 /* revealed first page, framed by the tan liner (endpaper) */
-.book-page-under{position:absolute;inset:0;background:linear-gradient(150deg,#cda96e 0%,#bb9455 55%,#a87f45 100%);color:#3a2c1c;border-radius:6px 10px 10px 6px;padding:30px 34px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.35), inset 0 2px 10px rgba(60,35,5,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
-.book-page-under::before{content:"";position:absolute;inset:15px;background:#f6efdc;border-radius:3px 7px 7px 3px;box-shadow:inset 0 0 18px rgba(120,90,40,.25), 0 1px 4px rgba(60,35,5,.3)}
-.book-page-under .page-first{position:relative;font-family:Georgia,serif;font-size:1.25rem;line-height:1.55;color:#3a2c1c;margin:0;max-width:340px}
+.book-page-under{position:absolute;inset:0;background:linear-gradient(150deg,#cda96e 0%,#bb9455 55%,#a87f45 100%);color:#3a2c1c;border-radius:16px;padding:28px;box-shadow:inset 0 0 0 1px rgba(90,60,20,.35), inset 0 2px 10px rgba(60,35,5,.35);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;z-index:1}
+.book-page-under::before{content:"";position:absolute;inset:15px;background:#f6efdc;border-radius:10px;box-shadow:inset 0 0 18px rgba(120,90,40,.25), 0 1px 4px rgba(60,35,5,.3)}
+.book-page-under .page-first{position:relative;font-family:Georgia,serif;font-size:1.18rem;line-height:1.55;color:#3a2c1c;margin:0;max-width:220px}
 .book-page-under .page-ref{position:relative;font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:#7a6a50;margin-top:14px}
-.cover-panel{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;transform-origin:left center;transition:transform 1.15s ease, opacity 1.15s ease;filter:drop-shadow(0 18px 28px rgba(15,5,0,.45))}
+.cover-panel{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;transform-origin:left center;transition:transform 1.15s ease, opacity 1.15s ease, filter .25s ease;filter:drop-shadow(0 18px 28px rgba(15,5,0,.45))}
+.book-wrap:hover .cover-panel,.book-wrap:focus-visible .cover-panel{filter:drop-shadow(0 18px 28px rgba(15,5,0,.45)) brightness(1.09)}
+/* spine only when closed: no top cover, page edges, or ribbons showing */
+.cover-top,.cover-pages,.ribbon{display:none}
 /* top cover: mottled sheepskin with crackled grain and stitched edge */
 .cover-top{position:relative;flex:1;border-radius:6px 10px 3px 3px;overflow:hidden;
   background:
@@ -306,24 +312,31 @@ figure.clay figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
 /* gilt page edges peeking out on the right, like the photo */
 .cover-pages{position:absolute;top:10px;right:-8px;width:9px;height:calc(100% - 96px);border-radius:0 3px 3px 0;background:repeating-linear-gradient(0deg,#f0e2ba 0 2px,#cdb27a 2px 3px);box-shadow:1px 1px 3px rgba(20,8,0,.4)}
 /* spine face: five raised bands, HOLY BIBLE in gold */
-.cover-spine{position:relative;height:82px;flex:none;display:flex;align-items:stretch;border-radius:2px 2px 8px 8px;overflow:hidden;
+.cover-spine{position:relative;flex:1;display:flex;flex-direction:column;align-items:stretch;border-radius:16px;overflow:hidden;
   background:
+    linear-gradient(90deg, rgba(0,0,0,.55) 0%, rgba(255,220,160,.15) 18%, rgba(0,0,0,0) 40%, rgba(0,0,0,.26) 82%, rgba(0,0,0,.65) 100%),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg fill='none' stroke='%23eecfa1' stroke-opacity='0.3' stroke-width='1'%3E%3Cpath d='M0 55 L65 35 L125 75 L240 48'/%3E%3Cpath d='M28 0 L55 85 L18 165 L50 240'/%3E%3Cpath d='M0 185 L78 155 L148 195 L240 175'/%3E%3C/g%3E%3Cg fill='none' stroke='%232a1508' stroke-opacity='0.4' stroke-width='1'%3E%3Cpath d='M0 105 L88 128 L168 98 L240 118'/%3E%3C/g%3E%3C/svg%3E"),
     linear-gradient(180deg, #402612 0%, #2e1a0b 55%, #1e1006 100%);
-  background-size:240px 240px,auto;
-  box-shadow:inset 0 3px 5px rgba(255,220,160,.25), inset 0 -5px 9px rgba(10,4,0,.6), inset 5px 0 12px rgba(10,4,0,.45)}
-.cover-spine::before{content:"";position:absolute;left:10px;right:10px;top:6px;border-top:2px dashed rgba(232,199,145,.45);pointer-events:none}
-.spine-comp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:6px 2px}
-.spine-comp .spine-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(.78rem,2.6vw,1rem);letter-spacing:.22em;margin-right:-.22em;color:#eec95f;text-shadow:0 1px 0 rgba(255,242,190,.4), 0 2px 3px rgba(0,0,0,.75);line-height:1.25}
-.spine-comp .spine-mark{font-size:1rem;color:#e3bc45;text-shadow:0 1px 2px rgba(0,0,0,.7)}
-.spine-band{flex:none;width:15px;margin:5px 0;border-radius:4px;background:linear-gradient(90deg,#160b03 0%,#3d2410 30%,#7d5228 50%,#3d2410 72%,#160b03 100%);box-shadow:2px 0 4px rgba(0,0,0,.5), -1px 0 3px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,220,160,.25)}
+  background-size:auto,240px 240px,auto;
+  box-shadow:inset 0 3px 5px rgba(255,220,160,.25), inset 0 -5px 9px rgba(10,4,0,.6), inset 14px 0 22px rgba(10,4,0,.5), inset -14px 0 22px rgba(10,4,0,.5)}
+.cover-spine::before{content:"";position:absolute;inset:11px;border:2px dashed rgba(232,199,145,.45);border-radius:10px;pointer-events:none}
+.spine-comp{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px 10px}
+.spine-comp:first-child{flex:1.9}
+.spine-comp .spine-word{font-family:Georgia,'Times New Roman',serif;font-weight:700;font-size:clamp(1.3rem,5.6vw,1.65rem);letter-spacing:.2em;margin-right:-.2em;color:#eec95f;text-shadow:0 1px 0 rgba(255,242,190,.4), 0 2px 3px rgba(0,0,0,.75);line-height:1.3}
+.spine-comp .spine-mark{font-size:1.35rem;color:#e3bc45;text-shadow:0 1px 2px rgba(0,0,0,.7)}
+.spine-band{flex:none;height:15px;margin:0 5px;border-radius:4px;background:linear-gradient(180deg,#160b03 0%,#3d2410 30%,#7d5228 50%,#3d2410 72%,#160b03 100%);box-shadow:0 2px 4px rgba(0,0,0,.5), 0 -1px 3px rgba(0,0,0,.4), inset 0 2px 3px rgba(255,220,160,.25)}
 /* gold ribbon markers spilling out the right side */
 .ribbon{position:absolute;top:64%;width:17px;background:linear-gradient(90deg,#b9832a 0%,#e9c65c 45%,#f4dd8a 55%,#c9972f 100%);clip-path:polygon(0 0,100% 0,100% 100%,50% 85%,0 100%);box-shadow:2px 3px 6px rgba(15,5,0,.4);z-index:-1}
 .ribbon.r1{right:-30px;height:118px;transform:rotate(-54deg);transform-origin:top center}
 .ribbon.r2{right:-14px;height:92px;transform:rotate(-36deg);transform-origin:top center;background:linear-gradient(90deg,#a8781f 0%,#dcb144 45%,#eed07a 55%,#b9832a 100%)}
 .book-wrap.open .cover-panel{transform:rotateY(-168deg);opacity:.25}
-@media (prefers-reduced-motion: reduce){.cover-panel{transition:none}}
-@media(max-width:560px){.cover-spine{height:66px}.cover-pages{height:calc(100% - 80px)}.ribbon.r1{height:92px}.ribbon.r2{height:72px}.spine-comp .spine-word{font-size:.64rem;letter-spacing:.12em;margin-right:-.12em}.spine-band{width:11px}}
+.book-wrap.open{cursor:default}
+/* the "tap here" cue on the spine, gently pulsing until the book opens */
+.tap-hint{position:absolute;left:50%;bottom:16%;transform:translateX(-50%);z-index:3;padding:8px 18px;border-radius:999px;border:1.5px solid rgba(238,201,95,.95);background:rgba(30,15,2,.62);color:#f3dc8a;font-size:.95rem;font-weight:700;letter-spacing:.04em;white-space:nowrap;pointer-events:none;transition:opacity .3s ease;animation:tappulse 1.8s ease-in-out infinite alternate}
+@keyframes tappulse{from{transform:translateX(-50%) scale(1);box-shadow:0 0 0 0 rgba(238,201,95,.45)}to{transform:translateX(-50%) scale(1.06);box-shadow:0 0 0 9px rgba(238,201,95,0)}}
+.book-wrap.open .tap-hint{opacity:0;animation:none}
+@media (prefers-reduced-motion: reduce){.cover-panel{transition:none}.tap-hint{animation:none}}
+@media(max-width:560px){.spine-band{height:12px}.tap-hint{font-size:.9rem;padding:7px 15px}}
 .open-btn{position:relative;z-index:3;margin-top:92px;min-height:52px;padding:14px 30px;border-radius:999px;border:1.5px solid rgba(238,201,95,.95);background:rgba(30,15,2,.45);color:#f3dc8a;font-size:1rem;font-weight:700;cursor:pointer;letter-spacing:.04em;box-shadow:0 4px 14px rgba(15,5,0,.35)}
 .open-btn:hover{background:rgba(30,15,2,.65)}
 .cover-skip{position:relative;z-index:3;margin-top:10px;color:rgba(243,220,138,.9);font-size:.9rem;min-height:44px;display:inline-flex;align-items:center;text-shadow:0 1px 3px rgba(15,5,0,.6)}
@@ -495,12 +508,12 @@ figure.clay figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
   </div>
   <div class="book-on-table">
     <div class="table" aria-hidden="true"><div class="table-top"></div><div class="table-edge"></div><span class="leg left"></span><span class="leg right"></span></div>
-  <div class="book-wrap" id="bookWrap">
+  <div class="book-wrap" id="bookWrap" role="button" tabindex="0" aria-label="Open the book — Holy Bible. Tap here to open it.">
     <div class="book-page-under" aria-hidden="true">
       <p class="page-first">&ldquo;In the beginning God created the heaven and the earth.&rdquo;</p>
       <p class="page-ref">Genesis 1:1 &middot; King James Version</p>
     </div>
-    <div class="cover-panel" id="coverPanel" role="img" aria-label="A rich dark-brown leather-bound Bible lying flat on a wooden table in a cartoon living room, in front of a brick fireplace with a mantel and candles, with a bookshelf full of books, a world globe, an armchair, and a floor lamp around it; its spine shows five raised bands and the words Holy Bible in gold, with gold ribbon markers">
+    <div class="cover-panel" id="coverPanel" aria-hidden="true">
       <div class="cover-top" aria-hidden="true"></div>
       <div class="cover-pages" aria-hidden="true"></div>
       <span class="ribbon r1" aria-hidden="true"></span>
@@ -518,6 +531,7 @@ figure.clay figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
         <div class="spine-band"></div>
         <div class="spine-comp"></div>
       </div>
+      <span class="tap-hint">Tap here</span>
     </div>
   </div>
   </div>
@@ -1165,14 +1179,28 @@ figure.clay figcaption{font-size:.88rem;color:var(--muted);margin-top:8px}
     var el=document.getElementById('start');
     if(el){ el.scrollIntoView({behavior: reduced?'auto':'smooth'}); }
   }
-  if(openBtn && wrap){
-    openBtn.addEventListener('click',function(){
-      wrap.classList.add('open');
-      openBtn.textContent='Opening…';
-      setTimeout(function(){
-        if(panel){ panel.style.display='none'; }
-        goStart();
-      }, reduced?60:1250);
+  var bookOpened=false;
+  function openBook(){
+    if(!wrap){ return; }
+    if(bookOpened){ goStart(); return; }
+    bookOpened=true;
+    wrap.classList.add('open');
+    if(openBtn){ openBtn.textContent='Opening…'; }
+    setTimeout(function(){
+      if(panel){ panel.style.display='none'; }
+      goStart();
+    }, reduced?60:1250);
+  }
+  if(openBtn){ openBtn.addEventListener('click',openBook); }
+  if(wrap){
+    /* tapping or clicking the book itself opens it, same as the button;
+       click covers mobile touch as well as desktop */
+    wrap.addEventListener('click',openBook);
+    wrap.addEventListener('keydown',function(e){
+      if(e.key==='Enter' || e.key===' ' || e.key==='Spacebar'){
+        e.preventDefault();
+        openBook();
+      }
     });
   }
   var topicBtns=document.querySelectorAll('.topicbtn');
